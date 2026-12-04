@@ -16,9 +16,10 @@ class UserSeeder extends Seeder
         $adminRole = Role::where('name', 'admin_cabang')->first();
         $kasirRole = Role::where('name', 'kasir')->first();
         $operatorRole = Role::where('name', 'operator')->first();
-
+        
         $bjm = Branch::where('code', 'BJM')->first();
         $smd = Branch::where('code', 'SMD')->first();
+        $bjb = Branch::where('code', 'BJB')->first();
 
         // Owner: akses semua cabang
         $owner = User::updateOrCreate(
@@ -34,6 +35,7 @@ class UserSeeder extends Seeder
         $owner->branches()->syncWithoutDetaching([
             $bjm->id => ['is_default' => true],
             $smd->id => ['is_default' => false],
+            $bjb->id => ['is_default' => false],
         ]);
 
         // Admin Cabang BJM
@@ -94,6 +96,21 @@ class UserSeeder extends Seeder
         );
         $opA->branches()->syncWithoutDetaching([
             $bjm->id => ['is_default' => true],
+        ]);
+
+        // Admin Cabang BJB
+        $adminC = User::updateOrCreate(
+            ['email' => 'admin.bjb@laundry.test'],
+            [
+                'name' => 'Admin Banjarbaru',
+                'password' => Hash::make('password'),
+                'role_id' => $adminRole->id,
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        $adminC->branches()->syncWithoutDetaching([
+            $bjb->id => ['is_default' => true],
         ]);
     }
 }

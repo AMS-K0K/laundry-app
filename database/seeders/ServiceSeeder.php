@@ -74,6 +74,24 @@ class ServiceSeeder extends Seeder
                 'base_price' => 15000, 'minimum_quantity' => 1,
                 'quantity_step' => 0.5, 'estimated_hours' => 96,
             ],
+            [
+                'category_id' => $satuan->id, 'code' => 'STN-SLM',
+                'name' => 'Selimut', 'unit' => 'pcs',
+                'base_price' => 20000, 'minimum_quantity' => 1,
+                'quantity_step' => 1, 'estimated_hours' => 48,
+            ],
+            [
+                'category_id' => $sepatu->id, 'code' => 'SPT-TAS',
+                'name' => 'Cuci Tas', 'unit' => 'pcs',
+                'base_price' => 30000, 'minimum_quantity' => 1,
+                'quantity_step' => 1, 'estimated_hours' => 72,
+            ],
+            [
+                'category_id' => $karpet->id, 'code' => 'KRP-GRD',
+                'name' => 'Cuci Gorden', 'unit' => 'm2',
+                'base_price' => 12000, 'minimum_quantity' => 1,
+                'quantity_step' => 0.5, 'estimated_hours' => 96,
+            ],
         ];
 
         foreach ($rows as $row) {

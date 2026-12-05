@@ -17,6 +17,8 @@ class CustomerSeeder extends Seeder
             ['name' => 'Rina Wulandari', 'phone' => '081200000004', 'type' => 'member'],
             ['name' => 'Kos Mahasiswa Sejahtera', 'phone' => '081200000005',
                 'type' => 'korporat', 'address' => 'Jl. Pendidikan No. 5'],
+            ['name' => 'Klinik Sehat Bersama', 'phone' => '081200000006',
+                'type' => 'korporat', 'address' => 'Jl. Ahmad Yani No. 20'],
         ];
 
         foreach ($rows as $row) {

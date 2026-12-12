@@ -19,6 +19,17 @@
                    class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('dashboard') ? 'bg-slate-700' : '' }}">
                     Dashboard
                 </a>
+                <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
+                    Kasir
+                </div>
+                <a href="{{ route('orders.index') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('orders.index', 'orders.show') ? 'bg-slate-700' : '' }}">
+                    Daftar Order
+                </a>
+                <a href="{{ route('orders.create') }}"
+                   class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('orders.create') ? 'bg-slate-700' : '' }}">
+                    Buat Order Baru
+                </a>
 
                 <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
                     Master Data

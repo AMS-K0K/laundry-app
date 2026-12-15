@@ -45,6 +45,9 @@ class OrderController extends Controller
             });
         });
 
+        // Filter berdasarkan pelanggan
+        $query->when($request->input('customer_id'), fn ($q, $id) => $q->where('customer_id', $id));
+
         $query->when($request->input('status'), fn ($q, $s) => $q->where('status', $s));
 
         if ($request->filled('from')) {
@@ -61,6 +64,7 @@ class OrderController extends Controller
         return view('orders.index', [
             'orders' => $orders,
             'statusLabels' => Order::statusLabels(),
+            'customers' => Customer::orderBy('name')->get(),
         ]);
     }
 
@@ -211,7 +215,7 @@ class OrderController extends Controller
     public function show(Order $order)
     {
         $this->guardOrderAccess($order);
-        $order->load(['customer', 'items', 'createdBy', 'branch']);
+        $order->load(['customer', 'items.service.category', 'createdBy', 'branch']);
 
         return view('orders.show', compact('order'));
     }

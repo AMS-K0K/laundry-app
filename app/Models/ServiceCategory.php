@@ -10,9 +10,12 @@ class ServiceCategory extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'description', 'sort_order', 'is_active'];
+    protected $fillable = ['name', 'description', 'production_stages', 'sort_order', 'is_active'];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = [
+        'production_stages' => 'array',
+        'is_active' => 'boolean',
+    ];
 
     public function services(): HasMany
     {

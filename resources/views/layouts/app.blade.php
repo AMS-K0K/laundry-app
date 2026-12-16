@@ -22,6 +22,10 @@
                 <div class="px-3 pt-4 pb-1 text-xs uppercase tracking-wide text-slate-400">
                     Kasir
                 </div>
+                <a href="{{ route('cash-sessions.index') }}"
+                    class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('cash-sessions.*') ? 'bg-slate-700' : '' }}">
+                    Sesi Kas
+                </a>
                 <a href="{{ route('orders.index') }}"
                    class="block px-3 py-2 rounded hover:bg-slate-700 {{ request()->routeIs('orders.index', 'orders.show') ? 'bg-slate-700' : '' }}">
                     Daftar Order

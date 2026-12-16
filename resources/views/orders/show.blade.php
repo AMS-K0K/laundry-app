@@ -59,7 +59,7 @@
         </div>
     </div>
 
-    <div class="bg-white rounded shadow overflow-hidden">
+    <div class="bg-white rounded shadow overflow-hidden mb-4">
         <table class="min-w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>
@@ -99,6 +99,61 @@
                 </tr>
             </tfoot>
         </table>
+    </div>
+
+    <div class="bg-white rounded shadow p-4 mb-4">
+        <div class="flex justify-between items-center mb-2">
+            <h2 class="font-semibold">Pembayaran</h2>
+            @if($order->remainingAmount() > 0
+                && !in_array($order->status, [\App\Models\Order::STATUS_CANCELLED]))
+                <a href="{{ route('payments.create', $order) }}"
+                   class="bg-blue-600 text-white text-sm px-3 py-1 rounded">
+                    + Catat Pembayaran
+                </a>
+            @endif
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-sm mb-3">
+            <div>
+                <div class="text-xs text-gray-500">Total</div>
+                <div class="font-semibold">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</div>
+            </div>
+            <div>
+                <div class="text-xs text-gray-500">Dibayar</div>
+                <div class="font-semibold text-green-700">Rp {{ number_format($order->paidAmount(), 0, ',', '.') }}</div>
+            </div>
+            <div>
+                <div class="text-xs text-gray-500">Sisa</div>
+                <div class="font-semibold {{ $order->remainingAmount() > 0 ? 'text-red-700' : 'text-gray-400' }}">
+                    Rp {{ number_format($order->remainingAmount(), 0, ',', '.') }}
+                </div>
+            </div>
+        </div>
+        @if($order->payments->count() > 0)
+            <table class="min-w-full text-xs">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-2 py-1 text-left">No. Pembayaran</th>
+                        <th class="px-2 py-1 text-left">Metode</th>
+                        <th class="px-2 py-1 text-right">Nominal</th>
+                        <th class="px-2 py-1 text-left">Waktu</th>
+                        <th class="px-2 py-1 text-left">Kasir</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach($order->payments as $p)
+                    <tr class="border-t">
+                        <td class="px-2 py-1 font-mono">{{ $p->payment_number }}</td>
+                        <td class="px-2 py-1">{{ $p->paymentMethod->name }}</td>
+                        <td class="px-2 py-1 text-right">Rp {{ number_format($p->amount, 0, ',', '.') }}</td>
+                        <td class="px-2 py-1">{{ $p->paid_at->format('d-m-Y H:i') }}</td>
+                        <td class="px-2 py-1">{{ $p->receivedBy->name ?? '-' }}</td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        @else
+            <div class="text-xs text-gray-500">Belum ada pembayaran.</div>
+        @endif
     </div>
 </div>
 @endsection

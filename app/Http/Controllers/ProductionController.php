@@ -18,7 +18,7 @@ class ProductionController extends Controller
     ) {}
 
     /**
-     * Papan produksi (kanban per tahap) untuk cabang aktif.
+- Papan produksi (kanban per tahap) untuk cabang aktif.
      */
     public function index(Request $request)
     {
@@ -65,7 +65,7 @@ class ProductionController extends Controller
     }
 
     /**
-     * Detail satu order: timeline status per item + tombol advance/regress.
+- Detail satu order: timeline status per item + tombol advance/regress.
      */
     public function show(Order $order)
     {
@@ -157,7 +157,10 @@ class ProductionController extends Controller
             return back()->with('error', 'Order belum siap diambil.');
         }
 
-        // Verifikasi pembayaran ditambahkan di Pertemuan 5.
+        if ($order->remainingAmount() > 0) {
+            return back()->with('error', 'Order belum lunas. Lunasi pembayaran sebelum diserahkan.');
+        }
+
         $order->update([
             'status' => Order::STATUS_COMPLETED,
             'completed_at' => now(),

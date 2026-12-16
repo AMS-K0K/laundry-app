@@ -10,6 +10,8 @@ use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ServiceCategoryController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CashSessionController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return auth()->check()
@@ -43,6 +45,17 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     Route::post('/production/orders/{order}/items/{item}/advance', [ProductionController::class, 'advance'])->name('production.advance');
     Route::post('/production/orders/{order}/items/{item}/regress', [ProductionController::class, 'regress'])->name('production.regress');
     Route::post('/production/orders/{order}/handover', [ProductionController::class, 'handover'])->name('production.handover');
+
+    // Pembayaran
+    Route::get('/orders/{order}/payments/create', [PaymentController::class, 'create'])->name('payments.create');
+    Route::post('/orders/{order}/payments', [PaymentController::class, 'store'])->name('payments.store');
+
+    // Sesi kas
+    Route::get('/cash-sessions', [CashSessionController::class, 'index'])->name('cash-sessions.index');
+    Route::post('/cash-sessions', [CashSessionController::class, 'store'])->name('cash-sessions.store');
+    Route::get('/cash-sessions/{session}/close', [CashSessionController::class, 'closeForm'])->name('cash-sessions.close-form');
+    Route::post('/cash-sessions/{session}/close', [CashSessionController::class, 'close'])->name('cash-sessions.close');
+
 });
 
 require __DIR__.'/auth.php';

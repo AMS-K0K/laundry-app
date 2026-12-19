@@ -37,6 +37,30 @@ class ReportController extends Controller
         ]);
     }
 
+        public function salesExport(Request $request)
+    {
+        [$from, $to] = $this->parseRange($request);
+        $branchId = $this->resolveBranchId($request);
+
+        $rows = $this->reportService->salesByPeriod($branchId, $from, $to);
+        $filename = 'penjualan-' . $from->format('Ymd') . '-' . $to->format('Ymd') . '.csv';
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Tanggal', 'Order', 'Omzet', 'Sudah Lunas', 'Belum Lunas'], ',', '"', '');
+            foreach ($rows as $r) {
+                fputcsv($out, [
+                    $r->date,
+                    $r->order_count,
+                    $r->revenue,
+                    $r->paid_revenue,
+                    $r->revenue - $r->paid_revenue,
+                ], ',', '"', '');
+            }
+            fclose($out);
+        }, $filename, ['Content-Type' => 'text/csv']);
+    }
+
     public function byService(Request $request)
     {
         [$from, $to] = $this->parseRange($request);

@@ -21,6 +21,16 @@
         </form>
     </div>
 
+    {{-- Preset rentang cepat --}}
+    <div class="flex gap-2 text-sm">
+        <a href="{{ route('dashboard', ['from' => now()->format('Y-m-d'), 'to' => now()->format('Y-m-d')]) }}"
+           class="px-3 py-1 border rounded bg-white hover:bg-gray-50">Hari ini</a>
+        <a href="{{ route('dashboard', ['from' => now()->subDays(6)->format('Y-m-d'), 'to' => now()->format('Y-m-d')]) }}"
+           class="px-3 py-1 border rounded bg-white hover:bg-gray-50">7 hari</a>
+        <a href="{{ route('dashboard', ['from' => now()->startOfMonth()->format('Y-m-d'), 'to' => now()->format('Y-m-d')]) }}"
+           class="px-3 py-1 border rounded bg-white hover:bg-gray-50">Bulan ini</a>
+    </div>
+
     {{-- KPI Utama --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white rounded-lg shadow p-4">

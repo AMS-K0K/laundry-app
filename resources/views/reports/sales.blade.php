@@ -7,6 +7,13 @@
     <h1 class="text-xl font-bold mb-4">Penjualan per Periode</h1>
     @include('reports._filters')
 
+    <div class="mb-3">
+        <a href="{{ route('reports.sales.export', request()->query()) }}"
+           class="inline-block bg-green-600 text-white text-sm px-3 py-1 rounded">
+            Ekspor CSV
+        </a>
+    </div>
+
     <div class="grid grid-cols-3 gap-3 mb-4 text-sm">
         <div class="bg-white rounded shadow p-3">
             <div class="text-xs text-gray-500">Total Order</div>

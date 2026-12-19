@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 use App\Models\CashSession;
+use App\Models\Payment;
 use App\Services\BranchContext;
 use App\Services\CashSessionService;
 use Illuminate\Http\Request;
@@ -19,6 +20,21 @@ class CashSessionController extends Controller
             ->where('kasir_id', auth()->id())
             ->where('status', CashSession::STATUS_OPEN)
             ->first();
+        $sessionSummary = null;
+        if ($openSession) {
+            $cashPayments = $openSession->payments()
+                ->where('status', Payment::STATUS_SUCCESS);
+            $nonCashPayments = Payment::where('branch_id', $branchId)
+                ->where('received_by', auth()->id())
+                ->whereNull('cash_session_id')
+                ->where('status', Payment::STATUS_SUCCESS)
+                ->where('paid_at', '>=', $openSession->opened_at);
+            $sessionSummary = [
+                'cash_total' => (int) (clone $cashPayments)->sum('amount'),
+                'non_cash_total' => (int) (clone $nonCashPayments)->sum('amount'),
+                'transaction_count' => (clone $cashPayments)->count() + (clone $nonCashPayments)->count(),
+            ];
+        }
         $history = CashSession::where('branch_id', $branchId)
             ->where('kasir_id', auth()->id())
             ->where('status', CashSession::STATUS_CLOSED)
@@ -27,6 +43,7 @@ class CashSessionController extends Controller
             ->get();
         return view('cash-sessions.index', [
             'openSession' => $openSession,
+            'sessionSummary' => $sessionSummary,
             'history' => $history,
             'branchId' => $branchId,
         ]);

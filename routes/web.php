@@ -12,6 +12,7 @@ use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CashSessionController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReportController;
 
 Route::get('/', function () {
     return auth()->check()
@@ -55,6 +56,14 @@ Route::middleware(['auth', 'branch.active'])->group(function () {
     Route::post('/cash-sessions', [CashSessionController::class, 'store'])->name('cash-sessions.store');
     Route::get('/cash-sessions/{session}/close', [CashSessionController::class, 'closeForm'])->name('cash-sessions.close-form');
     Route::post('/cash-sessions/{session}/close', [CashSessionController::class, 'close'])->name('cash-sessions.close');
+
+    // Laporan
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
+    Route::get('/reports/by-service', [ReportController::class, 'byService'])->name('reports.by-service');
+    Route::get('/reports/by-payment-method', [ReportController::class, 'byPaymentMethod'])->name('reports.by-payment-method');
+    Route::get('/reports/by-branch', [ReportController::class, 'byBranch'])->name('reports.by-branch');
+    Route::get('/reports/receivables', [ReportController::class, 'receivables'])->name('reports.receivables');
 
 });
 

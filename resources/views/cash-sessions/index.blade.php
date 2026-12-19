@@ -35,6 +35,28 @@
                     </div>
                 </div>
             </div>
+            @if($sessionSummary)
+                <div class="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-blue-200 text-sm">
+                    <div class="bg-white/70 rounded p-2">
+                        <div class="text-xs text-gray-600">Total Tunai Sesi Ini</div>
+                        <div class="font-semibold text-green-700">
+                            Rp {{ number_format($sessionSummary['cash_total'], 0, ',', '.') }}
+                        </div>
+                    </div>
+                    <div class="bg-white/70 rounded p-2">
+                        <div class="text-xs text-gray-600">Total Non-Tunai Sesi Ini</div>
+                        <div class="font-semibold text-blue-700">
+                            Rp {{ number_format($sessionSummary['non_cash_total'], 0, ',', '.') }}
+                        </div>
+                    </div>
+                    <div class="bg-white/70 rounded p-2">
+                        <div class="text-xs text-gray-600">Jumlah Transaksi</div>
+                        <div class="font-semibold">
+                            {{ $sessionSummary['transaction_count'] }} transaksi
+                        </div>
+                    </div>
+                </div>
+            @endif
             <div class="mt-3">
                 <a href="{{ route('cash-sessions.close-form', $openSession) }}"
                    class="inline-block bg-red-600 text-white px-3 py-2 rounded text-sm">
